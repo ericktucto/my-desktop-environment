@@ -21,9 +21,18 @@ Singleton {
             items = items.filter(x => x !== p);
     }
 
+    // Un panel pegado (sticky: la petición de polkit) abierto no deja abrir otros: late y responde false
+    function canOpen(p) {
+        const held = items.find(x => x && x !== p && x.expanded && x.sticky);
+        if (!held)
+            return true;
+        held.nudged();
+        return false;
+    }
+
     function closeOthers(except) {
         items.forEach(p => {
-            if (p && p !== except && p.expanded)
+            if (p && p !== except && p.expanded && !p.sticky)
                 p.expanded = false;
         });
     }
@@ -37,9 +46,14 @@ Singleton {
         closeAll();
     }
 
+    // El panel pegado no se cierra (late)
     function closeAll() {
         items.forEach(p => {
-            if (p && p.expanded)
+            if (!p || !p.expanded)
+                return;
+            if (p.sticky)
+                p.nudged();
+            else
                 p.expanded = false;
         });
     }

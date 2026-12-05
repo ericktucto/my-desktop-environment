@@ -6,6 +6,7 @@ import "../../../services/osd/" as O
 import "../../../services/panels/" as P
 import "../../../services/actions/" as AC
 import "../../../services/settings/" as ST
+import "../../../services/polkit/" as PK
 
 Base.Island {
     id: root
@@ -17,7 +18,37 @@ Base.Island {
     readonly property bool circle: compact && O.OsdStore.kind === ""
     collapsedPaddingX: circle ? 0 : App.Config.pill.paddingX
 
+    // Con una petición de polkit la isla queda pegada en ella: ni el clic fuera ni otro panel la esconden
+    sticky: PK.PolkitStore.showing && current === 'polkit'
+    onCurrentChanged: {
+        if (PK.PolkitStore.showing && current !== 'polkit') {
+            current = 'polkit';
+            nudged();
+        }
+    }
+    // El latido: un pulso corto de la escala
+    onNudged: nudgeAnim.restart()
+    SequentialAnimation {
+        id: nudgeAnim
+        NumberAnimation {
+            target: root
+            property: "scale"
+            to: 1.04
+            duration: App.Config.anim.hover
+            easing.type: Easing.OutQuad
+        }
+        NumberAnimation {
+            target: root
+            property: "scale"
+            to: 1
+            duration: App.Config.anim.hover * 2
+            easing.type: Easing.OutBack
+        }
+    }
+
     expandedHeight: {
+        if (current === 'polkit')
+            return islandBody.polkitHeight + 2 * paddingContainer;
         if (current === 'applist')
             return App.Config.panel.launcherHeight;
         if (current === 'wallpapers')
@@ -37,6 +68,8 @@ Base.Island {
         return 300;
     }
     expandedWidth: {
+        if (current === 'polkit')
+            return App.Config.polkit.width;
         if (current === 'applist')
             return App.Config.panel.launcherWidth;
         if (current === 'wallpapers')

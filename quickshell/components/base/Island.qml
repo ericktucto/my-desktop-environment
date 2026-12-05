@@ -23,6 +23,8 @@ Rectangle {
     property bool openOnClick: true
     // Esc: función opcional que devuelve true si ya hizo algo (volver atrás) y entonces no se cierra la isla
     property var escapeBack: null
+    // Pegada (la petición de polkit): el clic fuera no la cierra y los otros paneles no se abren encima
+    property bool sticky: false
 
     default property alias content: contentContainer.data
     property alias body: pillContainer.data
@@ -31,6 +33,8 @@ Rectangle {
     signal clicked
     signal opened
     signal closed
+    // Otro panel quiso abrirse (o el clic fuera, cerrarla) estando pegada: late para que se note
+    signal nudged
 
     onExpandedChanged: expanded ? opened() : closed()
 
@@ -47,6 +51,8 @@ Rectangle {
 
     // Solo un panel abierto a la vez: abrir uno cierra los demás
     function open() {
+        if (!P.PanelStore.canOpen(p))
+            return;
         P.PanelStore.closeOthers(p);
         expanded = true;
     }

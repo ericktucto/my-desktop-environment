@@ -9,6 +9,7 @@ import "../../widgets/clipboard" as CB
 import "../../widgets/recorder" as RC
 import "../../widgets/productivity" as PR
 import "../../widgets/productivity/tasks" as TKW
+import "../../widgets/polkit" as PKW
 import "../../../services/calendar" as CAL
 import "../../../services/recorder" as RS
 import "../../../services/bluetooth" as BTS
@@ -17,6 +18,7 @@ import "../../../services/session" as SS
 import "../../../services/settings" as SET
 import "../../../services/tasks" as TS
 import "../../../services/timer" as TMS
+import "../../../services/polkit" as PKS
 
 Rectangle {
     anchors.fill: parent
@@ -28,9 +30,15 @@ Rectangle {
     readonly property real productivityHeight: productivity.implicitHeight
     readonly property real productivityWidth: productivity.panelWidth
     readonly property real quickAddHeight: quickAdd.implicitHeight
+    readonly property real polkitHeight: polkitPrompt.implicitHeight
 
     // Esc: en el centro de control vuelve atrás (renombrado → casillas) antes de cerrar la isla
     function escapeBack() {
+        // La petición de polkit: Esc la cancela (la isla se cierra al terminar)
+        if (root.current === 'polkit' && PKS.PolkitStore.showing) {
+            PKS.PolkitStore.cancel();
+            return true;
+        }
         if (root.current === 'productivity')
             return productivity.back();
         if (root.current === 'wallpapers')
@@ -269,6 +277,25 @@ Rectangle {
                 }
                 root.current = 'clipboard';
                 root.open();
+            }
+        }
+    }
+    // La petición de polkit (una app pide permisos de administrador): se abre sola y queda pegada hasta que se
+    // autoriza o se cancela
+    PKW.PolkitPrompt {
+        id: polkitPrompt
+        visible: root.current === 'polkit'
+        width: parent.width
+        Connections {
+            target: PKS.PolkitStore
+            function onShowRequested() {
+                root.current = 'polkit';
+                root.open();
+                polkitPrompt.giveFocus();
+            }
+            function onHideRequested() {
+                if (root.current === 'polkit' && root.expanded)
+                    root.close();
             }
         }
     }
