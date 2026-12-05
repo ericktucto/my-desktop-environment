@@ -8,8 +8,8 @@ import "../../../" as App
 // Panel de la pill de Wi-Fi (isla expandida): se arma con las piezas de los satélites (fondo, anillo, fichas).
 // Muestra la red (nombre, seguridad, estado) con un anillo de señal, y la IP, la puerta de enlace, el DNS y la
 // MAC (un clic copia). Todo es reactivo o se lee al abrir: no hay polling. Botones: interruptor de Wi-Fi,
-// Reconectar, Buscar, QR, VPN y Abrir redes (la vista completa del centro de control).
-// Teclado: w Wi-Fi · r reconectar · s buscar · q QR · Enter abrir redes.
+// Reconectar, Buscar (abre la lista de redes, donde se ven los resultados), QR, VPN y Abrir redes (la vista
+// completa del centro de control). Teclado: w Wi-Fi · r reconectar · s buscar · q QR · Enter abrir redes.
 Item {
     id: root
 
@@ -59,16 +59,10 @@ Item {
         closeRequested();
     }
 
+    // Este panel no tiene la lista de redes: buscar abre la vista de redes del centro de control, que busca al
+    // abrirse y deja de buscar al cerrarse
     function scan() {
-        store.scan();
-        scanTimer.restart();
-    }
-
-    // Buscar solo mientras se mira el resultado
-    Timer {
-        id: scanTimer
-        interval: 4000
-        onTriggered: root.store.leave()
+        openNetworks();
     }
 
     // El teclado funciona con el panel abierto
@@ -76,8 +70,6 @@ Item {
     onVisibleChanged: {
         if (visible)
             forceActiveFocus();
-        else
-            store.leave();
     }
 
     Keys.onPressed: function (event) {
