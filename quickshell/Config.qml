@@ -601,6 +601,13 @@ Singleton {
         readonly property var swatches: ["#2979ff", "#3d5afe", "#d500f9", "#ff4081", "#ff1744", "#ff6d00", "#ffb300", "#00e676", "#1de9b6", "#00e5ff"]
     }
 
+    // ===== Agente de polkit (services/polkit, la petición en la isla) =====
+    readonly property QtObject polkit: QtObject {
+        readonly property int width: 460             // ancho de la isla con la petición
+        readonly property int shake: 360             // ms de la sacudida con una contraseña incorrecta
+        readonly property int messageLines: 3        // líneas del mensaje de la app antes de cortarlo
+    }
+
     // ===== Pantallas (services/display) =====
     readonly property QtObject displays: QtObject {
         readonly property int confirmSeconds: 15     // «¿Mantener esta configuración?» antes de revertir

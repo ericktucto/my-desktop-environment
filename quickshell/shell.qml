@@ -26,6 +26,7 @@ import "./services/screenshot/" as SH
 import "./services/theme/" as TH
 import "./services/calendar/" as CAL
 import "./services/tasks/" as TK
+import "./services/polkit/" as PK
 
 ShellRoot {
     id: root
@@ -56,6 +57,8 @@ ShellRoot {
     readonly property var soundsOn: SND.SoundStore.ready
     readonly property var githubConnected: ACC.AccountsStore.ghConnected
     readonly property var displayCount: DP.DisplayStore.monitors.length
+    // El agente de polkit se registra al arrancar (pide la contraseña cuando una app quiere permisos de administrador)
+    readonly property var polkitRegistered: PK.PolkitStore.registered
 
     // Preferencias del sistema (ventana propia; Super+, o stixshell@settings)
     PR.SettingsWindow {}
