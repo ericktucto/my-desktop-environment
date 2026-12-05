@@ -17,6 +17,7 @@ Page {
             workspaces: "Workspaces",
             activeWindow: "Ventana activa",
             zoom: "Zoom",
+            privacy: "Privacidad",
             tray: "Bandeja del sistema",
             network: "Red",
             bluetooth: "Bluetooth",
@@ -259,6 +260,12 @@ Page {
                 hint: "El botón de Zoom."
             },
             {
+                key: "privacy",
+                label: "Privacidad",
+                hint: "Sale cuando una app usa el micrófono o la cámara, o comparte la pantalla.",
+                keywords: "privacidad microfono camara pantalla compartir"
+            },
+            {
                 key: "tray",
                 label: "Bandeja del sistema",
                 hint: "Los íconos de las apps en segundo plano."
@@ -289,7 +296,7 @@ Page {
             searchId: "pill-" + modelData.key
             label: modelData.label
             hint: modelData.hint
-            keywords: "barra pill mostrar ocultar"
+            keywords: "barra pill mostrar ocultar " + (modelData.keywords ?? "")
             checked: ST.SettingsStore.pills[modelData.key]
             defaultValue: true
             onToggled: c => ST.SettingsStore.pills[modelData.key] = c

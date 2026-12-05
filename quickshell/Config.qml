@@ -222,6 +222,7 @@ Singleton {
         readonly property int recorderWidth: 460
         readonly property int productivityWidth: 680
         readonly property int networkWidth: 440
+        readonly property int privacyWidth: 380
     }
 
     // ===== Fuentes =====
@@ -606,6 +607,16 @@ Singleton {
         readonly property int width: 460             // ancho de la isla con la petición
         readonly property int shake: 360             // ms de la sacudida con una contraseña incorrecta
         readonly property int messageLines: 3        // líneas del mensaje de la app antes de cortarlo
+    }
+
+    // ===== Indicadores de privacidad (services/privacy, scripts/camera-watch.py) =====
+    readonly property QtObject privacy: QtObject {
+        readonly property int debounce: 300          // ms sin eventos de la cámara antes de buscar qué app la abrió
+        readonly property int revive: 10000          // ms antes de volver a lanzar camera-watch.py si se cae
+        readonly property int glyphMic: 0xf036c
+        readonly property int glyphMicOff: 0xf036d
+        readonly property int glyphCamera: 0xf05a0
+        readonly property int glyphScreen: 0xf1483
     }
 
     // ===== Pantallas (services/display) =====

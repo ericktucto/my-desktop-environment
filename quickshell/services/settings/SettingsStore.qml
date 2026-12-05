@@ -154,6 +154,7 @@ Singleton {
         property JsonObject pills: JsonObject {
             property bool activeWindow: true
             property bool zoom: true
+            property bool privacy: true
             property bool tray: true
             property bool network: true
             property bool bluetooth: true
@@ -179,7 +180,7 @@ Singleton {
         // Orden de las pills de la barra (ids; se reasigna el arreglo entero para que se guarde)
         property JsonObject bar: JsonObject {
             property var left: ["workspaces", "activeWindow", "zoom"]
-            property var right: ["tray", "network", "bluetooth", "battery", "notifications"]
+            property var right: ["privacy", "tray", "network", "bluetooth", "battery", "notifications"]
         }
         // Pantallas: lo último aplicado a cada monitor y un perfil por cada conjunto de monitores conectados
         property JsonObject displays: JsonObject {
@@ -268,15 +269,22 @@ Singleton {
         file.writeAdapter();
     }
 
-    // Las pills de cada lado, en orden: lo guardado sin ids repetidos ni desconocidos y con las que falten al final
+    // Las pills de cada lado, en orden: lo guardado sin ids repetidos ni desconocidos; las que falten (una pill nueva)
+    // entran en su lugar de fábrica, tras la que tienen delante
     readonly property var barDefaults: ({
             left: ["workspaces", "activeWindow", "zoom"],
-            right: ["tray", "network", "bluetooth", "battery", "notifications"]
+            right: ["privacy", "tray", "network", "bluetooth", "battery", "notifications"]
         })
     function barOrder(side) {
         const def = barDefaults[side];
-        const saved = (data.bar[side] ?? []).filter((id, i, a) => def.includes(id) && a.indexOf(id) === i);
-        return saved.concat(def.filter(id => !saved.includes(id)));
+        const list = (data.bar[side] ?? []).filter((id, i, a) => def.includes(id) && a.indexOf(id) === i);
+        def.forEach((id, k) => {
+            if (list.includes(id))
+                return;
+            const before = def.slice(0, k).reverse().find(b => list.includes(b));
+            list.splice(before ? list.indexOf(before) + 1 : 0, 0, id);
+        });
+        return list;
     }
 
     // Mueve una pill un lugar (dir = -1 antes, +1 después) dentro de su lado
@@ -337,7 +345,7 @@ Singleton {
             data.sounds.events = ({});
             data.sounds.apps = ({});
         } else if (name === "pills") {
-            for (const k of ["activeWindow", "zoom", "tray", "network", "bluetooth", "battery", "notifications"])
+            for (const k of ["activeWindow", "zoom", "privacy", "tray", "network", "bluetooth", "battery", "notifications"])
                 data.pills[k] = true;
         } else if (name === "clock") {
             data.clock.hour12 = true;

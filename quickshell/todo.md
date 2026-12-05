@@ -13,10 +13,6 @@ Hechas las siete fases y lo que quedó fuera de ellas (cantidad y estilos de wor
 - [ ] **Atajos de varios pasos** (submapas, como `Super+K` y luego `T`).
 - [ ] **Varias cuentas de Google a la vez y Microsoft** (Outlook Calendar).
 
-### Brillo de pantalla
-
-> Tienes `brightnessctl` y `/sys/class/backlight/amdgpu_bl0`.
-
 ### Productividad: tareas, temporizador y cronómetro
 El panel **Productividad** (`Super+P` o clic izquierdo en el reloj) tiene la barra de pestañas **Calendario · Tareas · Temporizador · Cronómetro** (`Ctrl+Tab` recorre, `Ctrl+1…4` va directo).
 - **Calendario:** vistas Mes, Semana, 3 días y Día, eventos de Google en solo lectura, feriados de Perú, crear evento con el formulario de Google y el próximo evento en el reloj.
@@ -52,7 +48,6 @@ El panel **Productividad** (`Super+P` o clic izquierdo en el reloj) tiene la bar
 - [ ] **Multi-monitor:** hoy hay una sola barra (`PanelWindow`). Crear una por pantalla con `Variants { model: Quickshell.screens }`.
 - [ ] **Monitor del sistema:** CPU, RAM, temperatura y disco, leyendo `/proc` y `/sys`. Para temperaturas detalladas falta `lm_sensors` (`sensors`).
 - [ ] **Indicador de distribución del teclado** (us/es): evento `activelayout` de Hyprland.
-- [ ] **Indicadores de privacidad:** avisar cuando el micrófono, la cámara o la pantalla están en uso. Para el micrófono, con `Pipewire.linkGroups`.
 - [ ] **Clima:** consulta a wttr.in u Open-Meteo con `Process`/`curl`, en el panel de productividad (junto al calendario).
 - [ ] **Colores del wallpaper, lo que quedó fuera:** modo claro de la shell (fondos claros con texto oscuro), un segundo acento (por ejemplo el naranja del EVA-01 en la música o los workspaces), elegir el fondo y el acento por separado (hoy solo hay combinaciones), Firefox (pywalfox), Neovim y apps Qt (`qt6ct`); y probar hyprlock con los colores nuevos.
 - [ ] **Widgets de escritorio:** reloj grande sobre el wallpaper.

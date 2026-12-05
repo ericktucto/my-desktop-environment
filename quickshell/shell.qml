@@ -289,6 +289,8 @@ ShellRoot {
                     visible: item?.inBar ?? true
                     sourceComponent: {
                         switch (modelData) {
+                        case "privacy":
+                            return cPrivacy;
                         case "tray":
                             return cTray;
                         case "network":
@@ -327,6 +329,10 @@ ShellRoot {
     Component {
         id: cZoom
         I.Zoom {}
+    }
+    Component {
+        id: cPrivacy
+        I.Privacy {}
     }
     Component {
         id: cTray
