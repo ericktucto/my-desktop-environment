@@ -8,8 +8,7 @@ function M.start()
     hl.exec_cmd('/usr/libexec/xdg-desktop-portal-hyprland')
     hl.exec_cmd('/usr/libexec/xdg-desktop-portal')
 
-    -- ══ POLKIT (para privilegios: brightness, etc.) ══
-    hl.exec_cmd('hyprpolkitagent')
+    -- ══ POLKIT: el agente es la shell (quickshell/services/polkit); la contraseña se pide en la isla ══
 
     -- ══ AUDIO ══
     hl.exec_cmd('pipewire')

@@ -43,7 +43,8 @@ Singleton {
         { id: "lock", group: "Acciones", label: "Pantalla bloqueada", sound: "service-logout", on: false },
         { id: "unlock", group: "Acciones", label: "Pantalla desbloqueada", sound: "service-login", on: false },
         { id: "netUp", group: "Acciones", label: "Red conectada", sound: "network-connectivity-established", on: false },
-        { id: "netDown", group: "Acciones", label: "Red perdida", sound: "network-connectivity-lost", on: false }
+        { id: "netDown", group: "Acciones", label: "Red perdida", sound: "network-connectivity-lost", on: false },
+        { id: "polkit", group: "Acciones", label: "Se pide autorización", sound: "window-question", on: false }
     ]
 
     function eventOf(id) {

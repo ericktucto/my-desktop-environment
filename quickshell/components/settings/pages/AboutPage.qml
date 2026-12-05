@@ -4,6 +4,7 @@ import Quickshell.Io
 import "../rows/" as R
 import "../../../services/apps/" as AP
 import "../../../services/settings/" as ST
+import "../../../services/polkit/" as PK
 import "../../../" as App
 
 // Acerca de: versiones, las herramientas que usa la shell (cuáles faltan) y accesos a los archivos de datos.
@@ -25,7 +26,7 @@ Page {
         ["wtype", "Escribir en la ventana"],
         ["grim", "Capturador de pantalla"],
         ["wf-recorder", "Grabador de pantalla"],
-        ["matugen", "Colores del wallpaper"],
+        ["pkexec", "Probar el agente de polkit"],
         ["hyprpicker", "Gotero de color"],
         ["pw-play", "Sonidos"],
         ["playerctl", "Multimedia (respaldo)"],
@@ -92,6 +93,19 @@ Page {
         label: "Hyprland"
         keywords: "version"
         value: page.hyprVersion
+    }
+
+    R.Section {
+        text: "Sistema"
+    }
+    R.ActionRow {
+        searchId: "polkit"
+        label: "Agente de polkit"
+        hint: PK.PolkitStore.registered ? "Activo: cuando una app pide permisos de administrador, la contraseña se pide en la isla." : "No está activo: otro agente de polkit ya está registrado en la sesión (o no se pudo registrar)."
+        keywords: "contraseña administrador permisos pkexec root sudo autorización"
+        actionLabel: "Probar"
+        enabled: PK.PolkitStore.registered && !PK.PolkitStore.pending
+        onTriggered: Quickshell.execDetached(["pkexec", "--disable-internal-agent", "true"])
     }
 
     R.Section {
